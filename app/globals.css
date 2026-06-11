@@ -1,0 +1,212 @@
+@import 'tailwindcss';
+
+@theme inline {
+  --font-playfair: 'Playfair Display', serif;
+  --font-lato: 'Lato', sans-serif;
+  --font-sans: 'Lato', sans-serif;
+  --radius: 0.5rem;
+}
+
+/* Color system - Luxury Event Brand */
+:root {
+  --bg-main: #080608;
+  --bg-alt: #0e0a14;
+  --bg-card: #13101a;
+  
+  --gold-accent: #d4a017;
+  --gold-bright: #ffd700;
+  --purple-royal: #6b21a8;
+  --purple-soft: #9333ea;
+  
+  --text-white: #ffffff;
+  --text-gold: #fef3c7;
+  
+  --border-gold: rgba(212, 160, 23, 0.25);
+}
+
+@layer base {
+  html {
+    @apply font-lato;
+  }
+
+  body {
+    @apply bg-[#080608] text-white;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-playfair font-bold;
+  }
+}
+
+/* Animated gradient background */
+@keyframes gradientShift {
+  0% {
+    background: linear-gradient(135deg, #080608, #2d1b69, #1a0a3e);
+  }
+  25% {
+    background: linear-gradient(135deg, #2d1b69, #1a0a3e, #b8860b);
+  }
+  50% {
+    background: linear-gradient(135deg, #1a0a3e, #b8860b, #d4a017);
+  }
+  75% {
+    background: linear-gradient(135deg, #b8860b, #d4a017, #080608);
+  }
+  100% {
+    background: linear-gradient(135deg, #080608, #2d1b69, #1a0a3e);
+  }
+}
+
+.animated-gradient {
+  animation: gradientShift 15s ease infinite;
+  background-size: 400% 400%;
+}
+
+/* Floating bokeh particles */
+@keyframes float {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(20px, -30px);
+  }
+  50% {
+    transform: translate(-15px, 20px);
+  }
+  75% {
+    transform: translate(25px, 15px);
+  }
+}
+
+.bokeh-particle {
+  position: absolute;
+  border-radius: 50%;
+  animation: float 8s ease-in-out infinite;
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.bokeh-gold {
+  background: radial-gradient(circle at 30% 30%, rgba(212, 160, 23, 0.6), rgba(212, 160, 23, 0));
+}
+
+.bokeh-purple {
+  background: radial-gradient(circle at 30% 30%, rgba(107, 33, 168, 0.4), rgba(107, 33, 168, 0));
+}
+
+/* Card hover glow effect */
+.card-glow {
+  transition: all 0.3s ease;
+  border: 1px solid rgba(212, 160, 23, 0.25);
+}
+
+.card-glow:hover {
+  border-color: rgba(212, 160, 23, 0.6);
+  box-shadow: 0 0 20px rgba(212, 160, 23, 0.2);
+  transform: translateY(-4px);
+}
+
+/* Gold shimmer effect */
+@keyframes shimmer {
+  0%, 100% {
+    background-position: 0% center;
+  }
+  50% {
+    background-position: 100% center;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, #d4a017, #ffd700, #d4a017);
+  background-size: 200% auto;
+  animation: shimmer 3s ease-in-out infinite;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Fade in on scroll */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.6s ease-out forwards;
+  opacity: 0;
+}
+
+/* Utility classes */
+.gold-gradient-btn {
+  background: linear-gradient(135deg, #d4a017 0%, #ffd700 100%);
+  color: #080608;
+  font-weight: 700;
+  transition: all 0.3s ease;
+}
+
+.gold-gradient-btn:hover {
+  box-shadow: 0 0 20px rgba(212, 160, 23, 0.4);
+  transform: scale(1.02);
+}
+
+.gold-outline-btn {
+  border: 2px solid #d4a017;
+  color: #d4a017;
+  background: transparent;
+  font-weight: 700;
+  transition: all 0.3s ease;
+}
+
+.gold-outline-btn:hover {
+  background: rgba(212, 160, 23, 0.1);
+  box-shadow: 0 0 15px rgba(212, 160, 23, 0.3);
+}
+
+.gold-text {
+  color: #fef3c7;
+  font-weight: 600;
+}
+
+.section-bg-main {
+  background: #080608;
+}
+
+.section-bg-alt {
+  background: #0e0a14;
+}
+
+.card-bg {
+  background: #13101a;
+  border: 1px solid rgba(212, 160, 23, 0.25);
+}
+
+/* Responsive utilities */
+@media (max-width: 768px) {
+  .text-balance {
+    word-break: break-word;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080608;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d4a017;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ffd700;
+}
